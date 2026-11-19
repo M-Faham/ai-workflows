@@ -22,5 +22,5 @@ disable-model-invocation: true
    - risks and breaking changes, including effects on shared code;
    - verification strategy using the commands in `project.md`;
    - commit boundaries: one group per repository, in the order the project's process requires.
-5. Check the plan against both constitutions and say explicitly if anything conflicts.
+5. Fill the plan's Constitution check against the global constitution, the project's standards and the project constitution. Every exception needs a justification; call out each one in your reply.
 6. Reply with a short summary, the key decisions with your recommendation, and numbered questions. Ask for plan approval. On explicit approval set `status: plan-approved` and `plan_approved` to today. Next step: `/sdd-tasks`.

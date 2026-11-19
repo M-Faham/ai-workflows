@@ -33,6 +33,8 @@ Say "small change" when specifying to get a compact spec and plan. Approvals are
 
 ```
 constitution.md        rules for every project
+standards/             rules per technology or concern (angular, tailwind, i18n-rtl);
+                       each project lists the ones it uses in project.md
 workflows/             steps shared by the commands (project resolution, gates)
 templates/             spec, plan, tasks, research, project, constitution
 skills/sdd-*/          the commands
@@ -45,6 +47,10 @@ projects/<name>/
   notes/               notes that span features
   features/NNN-slug/   spec.md, plan.md, tasks.md, research.md
 ```
+
+## Rule layers
+
+From general to specific: `constitution.md` (process, every project) → `standards/*.md` (per technology, for the projects that list them) → `projects/<name>/constitution.md` (one project) → the repo's own docs. For code conventions the more specific layer wins; on process the global constitution wins; any conflict is raised, never resolved silently.
 
 ## How a repo is matched to a project
 

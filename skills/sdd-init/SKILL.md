@@ -18,11 +18,13 @@ Register this repository so the other `/sdd-*` commands can find it. `WF` = `D:/
    - line endings and formatting (`.gitattributes`, `.editorconfig`, prettier config), CI config, git hooks;
    - branch naming from `git branch -a` and `git log --oneline -20`.
 4. **For each submodule, separately:** its remote, tracked branch, layout, commands, docs and recent history (`git -C <sub> log --oneline -15`). Also how the parent records pointer bumps (scripts, docs).
-5. Write `WF/projects/<name>/project.md` from `WF/templates/project.md`. Record facts and link to the repo's docs instead of copying them. Add anything learned that isn't written down (quirks, workarounds) under Known quirks.
-6. If `WF/projects/<name>/constitution.md` doesn't exist, draft it from `WF/templates/constitution.md` with `status: proposed`:
-   - include only rules the user has actually stated (in this conversation or in their saved memory/instructions), each with its source;
+5. **Standards and languages:** list `WF/standards/`, propose the ones that match the detected stack, and detect the UI languages (translation files, i18n config). Confirm both with the user.
+6. Write `WF/projects/<name>/project.md` from `WF/templates/project.md`, including `standards` and `languages`. Record facts and link to the repo's docs instead of copying them. Add anything learned that isn't written down (quirks, workarounds) under Known quirks.
+7. If `WF/projects/<name>/constitution.md` doesn't exist, draft it from `WF/templates/constitution.md` with `status: proposed`:
+   - include only rules the user has actually stated (in this conversation or in their saved memory/instructions) that are specific to this project, each with its source;
+   - a stated rule that would apply to other projects too: propose adding it to a standard (or a new standard) instead;
    - list any rules you'd suggest separately, marked as suggestions;
    - present it and ask for review. Set `status: approved` and the date only on explicit approval.
-7. Add or update the entry in `WF/projects/registry.json`, keeping every other entry:
+8. Add or update the entry in `WF/projects/registry.json`, keeping every other entry:
    `{ "name", "root", "remote", "submodules": [{ "path", "remote", "branch" }], "registered" }`.
-8. Report the files written, anything uncertain, and the next step: `/sdd-specify <idea>`.
+9. Report the files written, anything uncertain, and the next step: `/sdd-specify <idea>`.

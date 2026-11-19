@@ -23,11 +23,14 @@ Every `/sdd-*` command starts here. `WF` means `D:/ai-workflows`.
 Load, in this order:
 
 1. `WF/constitution.md`: always binding.
-2. `WF/projects/<name>/constitution.md`:
+2. `WF/projects/<name>/project.md`: stack, commands, repositories, quirks, and the `standards` and `languages` lists.
+3. `WF/standards/<standard>.md` for each name in `standards`. A listed standard with no file: say so and continue.
+4. `WF/projects/<name>/constitution.md`:
    - `status: approved` → binding.
    - `status: proposed` → apply it as guidance, say in one line that it isn't approved yet.
-3. `WF/projects/<name>/project.md`: stack, commands, repositories, quirks.
-4. The repository's own `CLAUDE.md` / `AGENTS.md` load automatically. On code conventions they win.
+5. The repository's own `CLAUDE.md` / `AGENTS.md` load automatically.
+
+For code conventions the more specific layer wins (standards → project constitution → repo docs); on process the global constitution wins. Raise any conflict between layers instead of resolving it silently.
 
 ## 4. Feature
 

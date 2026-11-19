@@ -37,6 +37,14 @@ Only for real decisions.
 
 APIs, models, state. Leave out if none.
 
+## Constitution check
+
+One line per rule this plan touches, from the global constitution, the project's standards and the project constitution: ✅ complies, or ⚠️ exception with its justification. List every new abstraction, dependency or project here with why it is needed (global rule: Simplicity). The plan can't be approved with an unjustified ⚠️.
+
+| Rule | Result | Note |
+| ---- | ------ | ---- |
+|      |        |      |
+
 ## Risks and breaking changes
 
 - …
