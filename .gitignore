@@ -1,0 +1,3 @@
+# Project data (specs, plans, tasks, project notes) stays on this machine.
+# It has its own local-only git repository inside projects/ and is never pushed.
+projects/
