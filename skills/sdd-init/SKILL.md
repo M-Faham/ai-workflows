@@ -1,13 +1,13 @@
 ---
 name: sdd-init
-description: Register the current repository as a Spec-Driven Development project (stored under D:/ai-workflows, nothing in the repo), or refresh its project.md.
+description: Register the current repository as a Spec-Driven Development project (stored under the workflow folder, nothing in the repo), or refresh its project.md.
 argument-hint: "[project-name]"
 disable-model-invocation: true
 ---
 
 # /sdd-init
 
-Register this repository so the other `/sdd-*` commands can find it. `WF` = `D:/ai-workflows`. Nothing is written inside the repository.
+Register this repository so the other `/sdd-*` commands can find it. `WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Nothing is written inside the repository.
 
 1. Read `WF/constitution.md`. Follow `WF/workflows/resolve-project.md` §1. In §2 a missing match is expected; if the repo **is** already registered, show its entry and ask whether to refresh `project.md` (and stop if not).
 2. **Name:** `$ARGUMENTS` if given, else the root folder's name in kebab-case. If the name belongs to a different root and remote, ask for another. Confirm the name before writing anything.

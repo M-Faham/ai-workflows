@@ -1,6 +1,8 @@
 # Resolve the project and the feature
 
-Every `/sdd-*` command starts here. `WF` means `D:/ai-workflows`.
+Every `/sdd-*` command starts here.
+
+**Where WF is.** `WF` is the workflow folder on this machine. Take it from the "Spec-Driven Development (global)" section of the global `CLAUDE.md`, where `install.ps1` writes the real path. Never assume a fixed drive or path. If that section is missing or the folder doesn't exist, stop and tell the user to run `install.ps1` from the workflow folder.
 
 ## 1. Repository
 
@@ -13,8 +15,8 @@ Every `/sdd-*` command starts here. `WF` means `D:/ai-workflows`.
 ## 2. Project
 
 1. Read `WF/projects/registry.json`. Compare paths case-insensitively with forward slashes.
-2. Match an entry by `root`; if none matches, by `remote`.
-   - Matched by remote but the root differs (repo moved, re-cloned, or a worktree): tell the user and ask before updating `root`. A worktree on a different branch is the same project.
+2. Match an entry by `remote` first (works on any machine); if none matches, by `root` (repos with no remote).
+   - Matched by remote but the root differs (another machine, repo moved or re-cloned, or a worktree): that's normal. Use the entry, update its `root` to this machine's path, and say so in one line. A worktree on a different branch is the same project.
 3. No match: stop and tell the user to run `/sdd-init`. (`/sdd-init` itself continues.)
 4. From here on, read and write only inside `WF/projects/<name>/`.
 

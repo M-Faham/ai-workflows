@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-clarify
 
-`WF` = `D:/ai-workflows`. Arguments: **$ARGUMENTS**
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Arguments: **$ARGUMENTS**
 
 1. Read `WF/constitution.md` and `WF/workflows/gates.md`. Follow `WF/workflows/resolve-project.md` (all sections). Read `spec.md`.
 2. **Record answers** the user gave (in the arguments or the conversation): add them under Clarifications with today's date, update the affected requirements and acceptance criteria, and remove them from Open questions. Turn confirmed assumptions into _(confirmed date)_.

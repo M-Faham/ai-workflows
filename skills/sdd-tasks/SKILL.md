@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-tasks
 
-`WF` = `D:/ai-workflows`. Arguments: **$ARGUMENTS**
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Arguments: **$ARGUMENTS**
 
 1. Read `WF/constitution.md` and `WF/workflows/gates.md`. Follow `WF/workflows/resolve-project.md`. **Gate:** `plan_approved` is set.
 2. Write `tasks.md` from `WF/templates/tasks.md`:

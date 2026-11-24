@@ -78,7 +78,7 @@ function Add-UniqueValue([System.Collections.IDictionary]$Table, [string]$Key, [
 }
 
 function Merge-Settings {
-  # Permission rules use POSIX-style absolute paths on Windows: D:\ai-workflows -> //d/ai-workflows
+  # Permission rules use POSIX-style absolute paths on Windows, e.g. <drive>:\ai-workflows -> //<drive>/ai-workflows
   $posixRoot = '//' + $Root.Substring(0, 1).ToLower() + ($Root.Substring(2) -replace '\\', '/')
 
   $settings = if (Test-Path $SettingsPath) {
@@ -105,7 +105,8 @@ function Merge-Settings {
 }
 
 function Merge-GlobalInstructions {
-  $body = (Get-Content (Join-Path $Root 'global\CLAUDE.md') -Raw).Trim()
+  $workflowPath = $Root -replace '\\', '/'   # this machine's location, so the same repo works on any device
+  $body = (Get-Content (Join-Path $Root 'global\CLAUDE.md') -Raw).Trim().Replace('{{WF}}', $workflowPath)
   $block = "$StartMarker`n$body`n$EndMarker"
 
   if (-not (Test-Path $GlobalMdPath)) {

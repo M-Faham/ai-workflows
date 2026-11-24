@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-status
 
-`WF` = `D:/ai-workflows`. Arguments: **$ARGUMENTS**. Read-only.
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Arguments: **$ARGUMENTS**. Read-only.
 
 1. Follow `WF/workflows/resolve-project.md` §1–2. If the repo isn't registered, list the registered projects from `WF/projects/registry.json` and suggest `/sdd-init`.
 2. **No feature given:** a table of every feature in `WF/projects/<name>/features/`: number, title, status, tasks done/total, recorded branch(es), last updated. Mark the one matching the current branch.

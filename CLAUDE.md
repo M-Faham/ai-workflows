@@ -1,6 +1,6 @@
 # Working on the SDD workflow itself
 
-This repository holds a global Spec-Driven Development workflow for Claude Code. It loads when Claude runs with `D:/ai-workflows` as its working directory, i.e. when you're editing the workflow, not when it's being used from a project.
+This repository holds a global Spec-Driven Development workflow for Claude Code. It loads when Claude runs with the workflow folder as its working directory, i.e. when you're editing the workflow, not when it's being used from a project.
 
 - `constitution.md` is binding for every project. Keep it short; each rule must change behaviour.
 - `standards/*.md` hold rules that apply to every project using a technology or concern. Keep them generic: no project names, hosts or work examples. Add a file only when there's a real rule for it.

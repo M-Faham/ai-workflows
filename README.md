@@ -5,8 +5,8 @@ A Spec Kit–style workflow (specify → clarify → plan → tasks → analyze 
 ## Install
 
 ```powershell
-pwsh D:\ai-workflows\install.ps1            # junction the skills (edits apply immediately)
-pwsh D:\ai-workflows\install.ps1 -Mode Copy # fallback: copy them; re-run after edits
+pwsh <this folder>\install.ps1            # junction the skills (edits apply immediately)
+pwsh <this folder>\install.ps1 -Mode Copy # fallback: copy them; re-run after edits
 ```
 
 It is safe to re-run. It links `skills/sdd-*` into `~/.claude/skills`, merges two permission rules and an additional directory into `~/.claude/settings.json` (with a backup), and writes the block from `global/CLAUDE.md` into `~/.claude/CLAUDE.md` between markers (with a backup).
@@ -54,7 +54,7 @@ From general to specific: `constitution.md` (process, every project) → `standa
 
 ## How a repo is matched to a project
 
-The git root of the working directory (moving up to the parent repo from inside a submodule) is looked up in `projects/registry.json` by path, then by `origin` URL, so a moved or re-cloned repo still matches. The active feature is the one you name, else the one recorded for the current branch, else the only one in progress; otherwise you're asked.
+The git root of the working directory (moving up to the parent repo from inside a submodule) is looked up in `projects/registry.json` by `origin` URL, then by path, so a moved or re-cloned repo, or the same repo on another machine, still matches. The active feature is the one you name, else the one recorded for the current branch, else the only one in progress; otherwise you're asked.
 
 ## Two repositories
 
@@ -65,5 +65,5 @@ The git root of the working directory (moving up to the parent repo from inside 
 
 - Specs aren't in the project's repo: pull-request reviewers and teammates don't see them, and they aren't part of the project's history. The local `projects/` repo keeps their history instead, and has no backup beyond this machine.
 - Specs don't follow branch switches. Each feature records its branches, and the commands warn on a mismatch.
-- Paths are machine-specific: the commands refer to `D:/ai-workflows` and the registry stores absolute repo paths.
+- No path is hard-coded: `install.ps1` writes this machine's workflow folder into `~/.claude/CLAUDE.md`, and the commands read it from there. Run `install.ps1` once on each device. The registry matches repos by remote URL, so differing repo paths between devices are fine.
 - The repository's own `CLAUDE.md` still loads and wins on code conventions; the workflow governs process only.

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-verify
 
-`WF` = `D:/ai-workflows`. Arguments: **$ARGUMENTS**
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Arguments: **$ARGUMENTS**
 
 1. Read `WF/constitution.md` and `WF/workflows/gates.md`. Follow `WF/workflows/resolve-project.md`. Read the spec, plan and tasks. **Gate:** at least one task is done.
 2. For each affected project and repository, run the build, lint, type-check and test commands from `project.md`. On failure, show the real error output.

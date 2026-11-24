@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-implement
 
-`WF` = `D:/ai-workflows`. Arguments: **$ARGUMENTS**
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Arguments: **$ARGUMENTS**
 
 1. Read `WF/constitution.md` and `WF/workflows/gates.md`. Follow `WF/workflows/resolve-project.md`. Read the spec, plan and tasks.
 2. **Gate:** `spec_approved` and `plan_approved` are set, and `status` is `analyzed` or `implementing`. If the analysis is stale (any of the files changed after it), warn and offer to re-run `/sdd-analyze`.

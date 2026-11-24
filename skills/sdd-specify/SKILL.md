@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /sdd-specify
 
-`WF` = `D:/ai-workflows`. Feature idea: **$ARGUMENTS**
+`WF` = the workflow folder named in the "Spec-Driven Development (global)" section of the global CLAUDE.md (written by `install.ps1`; the path differs per machine). Feature idea: **$ARGUMENTS**
 
 1. Read `WF/constitution.md` and `WF/workflows/gates.md`. Follow `WF/workflows/resolve-project.md` §1–3. If the feature idea above is empty, ask what the feature is and stop.
 2. Read enough of the codebase (read-only) to ask informed questions: which area, what exists, what the user's words map to. This is not the plan.
